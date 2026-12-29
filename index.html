@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salon Élégance — صفاقس</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#f5f5f5;margin:0;padding:24px;line-height:1.6}
+    .card{max-width:520px;margin:40px auto;background:#1c1c1c;border:1px solid #d4af37;border-radius:16px;padding:24px}
+    h1{margin:0 0 8px;color:#d4af37;font-size:1.6rem}
+    a.btn{display:inline-block;margin-top:14px;background:#d4af37;color:#111;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700}
+    .admin{margin-top:24px;padding-top:16px;border-top:1px solid #333;font-size:.9rem;color:#ccc}
+    input,button{padding:8px 10px;border-radius:8px;border:1px solid #444;background:#111;color:#fff}
+    button{background:#d4af37;color:#111;border:none;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Salon Élégance</h1>
+    <p>صالون حلاقة — صفاقس، تونس</p>
+    <p>الهاتف: <strong dir="ltr">+216 24 347 399</strong></p>
+    <a class="btn" href="tel:+21624347399">اتصل للحجز</a>
+
+    <div class="admin">
+      <strong>دخول الإدارة</strong><br />
+      <input id="pass" type="password" placeholder="كلمة المرور" />
+      <button type="button" onclick="checkAdmin()">دخول</button>
+      <p id="msg"></p>
+    </div>
+  </div>
+  <script>
+    function checkAdmin() {
+      const val = document.getElementById('pass').value;
+      const msg = document.getElementById('msg');
+      msg.textContent = val === 'admin123' ? 'تم الدخول إلى لوحة الإدارة.' : 'كلمة المرور غير صحيحة.';
+    }
+  </script>
+</body>
+</html>
