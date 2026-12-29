@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صالون الأناقة للحلاقة - Salon Élégance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            goldLight: '#E5C76B',
+            charcoal: '#0E0E10',
+            panel: '#16161A',
+            panel2: '#1F1F25'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: #0E0E10;
+      color: #F4F4F5;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+    .gold-grad {
+      background: linear-gradient(135deg, #E5C76B 0%, #D4AF37 55%, #A6831E 100%);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #qrPrintArea, #qrPrintArea * { visibility: visible; }
+      #qrPrintArea {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        background: #fff !important;
+        color: #111 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-gold selection:text-charcoal">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl gold-grad text-charcoal flex items-center justify-center font-extrabold text-xl shadow">
+          ✂
+        </div>
+        <div>
+          <div id="brandName" class="font-extrabold text-base sm:text-lg text-gold leading-tight">صالون الأناقة للحلاقة</div>
+          <div id="brandSub" class="text-xs text-gray-400">للرجل العصري</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+        <a href="#services" data-i18n="navServices" class="hover:text-gold transition">الخدمات</a>
+        <a href="#gallery" data-i18n="navGallery" class="hover:text-gold transition">معرض الصور</a>
+        <a href="#booking" data-i18n="navBooking" class="hover:text-gold transition">احجز الآن</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langBtn" onclick="toggleLang()" class="px-3 py-1.5 rounded-xl border border-gold/50 text-gold text-xs sm:text-sm font-bold hover:bg-gold hover:text-charcoal transition cursor-pointer">
+          FR
+        </button>
+        <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-xl bg-panel2 border border-white/15 text-xs sm:text-sm font-semibold hover:border-gold transition cursor-pointer">
+          <span data-i18n="adminBtn">دخول الإدارة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="max-w-6xl mx-auto px-4 pt-12 pb-10">
+    <div class="rounded-3xl bg-panel border border-white/10 p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span id="heroBadge" class="inline-block px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-bold mb-4">
+          حلاقة وتهذيب احترافي
+        </span>
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4">
+          أناقتك تبدأ من <span class="text-gold">تفاصيل دقيقة</span>
+        </h1>
+        <p id="heroDesc" class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+          نجمع بين خبرة الحلاقة الكلاسيكية واللمسات العصرية في أجواء مريحة ونظيفة. احجز موعدك بسهولة أو تصفح أعمالنا.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#booking" data-i18n="ctaBook" class="px-6 py-3 rounded-xl gold-grad text-charcoal font-extrabold text-sm hover:opacity-95 transition">
+            احجز موعدك الآن
+          </a>
+          <button onclick="openCustomerQr()" data-i18n="ctaQr" class="px-6 py-3 rounded-xl bg-panel2 border border-white/15 text-white font-bold text-sm hover:border-gold transition cursor-pointer">
+            رمز QR للزبائن
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80" alt="Barber shop" class="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10" />
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" alt="Haircut" class="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10 mt-6" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="mb-6">
+      <h2 id="servicesTitle" class="text-2xl sm:text-3xl font-extrabold text-gold">الخدمات والأسعار</h2>
+      <p id="servicesSub" class="text-gray-400 text-sm mt-1">اختر الخدمة المناسبة للانتقال مباشرة إلى الحجز</p>
+    </div>
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 id="galleryTitle" class="text-2xl sm:text-3xl font-extrabold text-gold">معرض الصور</h2>
+        <p id="gallerySub" class="text-gray-400 text-sm mt-1">نماذج من قصات الشعر وتهذيب اللحية داخل الصالون</p>
+      </div>
+      <div id="galleryFilters" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Booking & Contact -->
+  <section id="booking" class="max-w-6xl mx-auto px-4 py-10 pb-16">
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h2 id="bookingTitle" class="text-2xl sm:text-3xl font-extrabold text-gold">احجز موعدك الآن</h2>
+        <p id="bookingDesc" class="text-gray-300 text-sm leading-relaxed">
+          اختر الخدمة والوقت المناسب لك، وسنقوم بتأكيد حجزك في أقرب وقت. يسعدنا استقبالك دائماً!
+        </p>
+
+        <div class="rounded-2xl bg-panel border border-white/10 p-4 flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-bold">📍</div>
+          <div>
+            <div id="addrLabel" class="text-xs text-gray-400">العنوان</div>
+            <div id="addrValue" class="font-bold text-sm sm:text-base">طريق تنيور، أمام مقهى أرابيسك، صفاقس / تونس</div>
+          </div>
+        </div>
+
+        <a href="tel:+21624347399" class="rounded-2xl bg-panel border border-white/10 p-4 flex items-center gap-4 hover:border-gold transition block">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-bold">📞</div>
+          <div>
+            <div id="phoneLabel" class="text-xs text-gray-400">الهاتف</div>
+            <div class="font-bold text-sm sm:text-base text-gold" dir="ltr">+216 24 347 399</div>
+          </div>
+        </a>
+
+        <div class="rounded-2xl bg-panel border border-white/10 p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center font-bold">🕒</div>
+            <div>
+              <div id="hoursLabel" class="text-xs text-gray-400">أوقات العمل</div>
+              <div id="hoursDays" class="font-bold text-sm">الإثنين - السبت</div>
+              <div id="hoursSun" class="text-xs text-gray-400">الأحد</div>
+            </div>
+          </div>
+          <div class="text-left text-xs sm:text-sm font-semibold text-gold" dir="ltr">
+            <div>09:00 - 21:00</div>
+            <div class="text-gray-300">10:00 - 18:00</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="rounded-3xl bg-panel border border-white/10 p-6 space-y-4">
+        <div>
+          <label id="lblName" class="block text-xs text-gray-300 mb-1.5">الاسم الكامل</label>
+          <input id="bName" type="text" required class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label id="lblPhone" class="block text-xs text-gray-300 mb-1.5">رقم الهاتف</label>
+            <input id="bPhone" type="tel" required class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+          </div>
+          <div>
+            <label id="lblService" class="block text-xs text-gray-300 mb-1.5">الخدمة</label>
+            <select id="bService" class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none"></select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label id="lblDate" class="block text-xs text-gray-300 mb-1.5">التاريخ</label>
+            <input id="bDate" type="date" required class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+          </div>
+          <div>
+            <label id="lblTime" class="block text-xs text-gray-300 mb-1.5">الوقت</label>
+            <input id="bTime" type="time" required class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+          </div>
+        </div>
+        <button id="btnSubmitBooking" type="submit" class="w-full py-3.5 rounded-xl gold-grad text-charcoal font-extrabold text-sm hover:opacity-95 transition cursor-pointer">
+          تأكيد الحجز
+        </button>
+        <div id="bookingMsg" class="hidden rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm p-3"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-panel/60 py-6 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-gray-400">
+      <div>© 2026 <span id="footerBrand" class="text-gold font-bold">صالون الأناقة للحلاقة</span></div>
+      <div class="flex items-center gap-4">
+        <button onclick="openCustomerQr()" class="text-gold hover:underline cursor-pointer" data-i18n="ctaQr">رمز QR للزبائن</button>
+        <button onclick="openAdminModal()" class="text-gray-300 hover:text-gold cursor-pointer" data-i18n="adminBtn">دخول الإدارة</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Customer QR Modal -->
+  <div id="customerQrModal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-panel border border-gold/30 p-6 space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <h3 id="custQrTitle" class="text-lg font-extrabold text-gold">امسح الرمز لفتح الموقع</h3>
+        <button onclick="closeCustomerQr()" class="w-8 h-8 rounded-xl bg-panel2 text-gray-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div id="custQrBox" class="mx-auto p-3 bg-white rounded-2xl inline-flex items-center justify-center"></div>
+      <p id="custQrNote" class="text-xs text-gray-400 break-all" dir="ltr"></p>
+      <button onclick="window.print()" class="w-full py-2.5 rounded-xl gold-grad text-charcoal font-bold text-sm cursor-pointer">
+        طباعة الرمز
+      </button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 items-center justify-center p-4">
+    <img id="lightboxImg" src="" alt="" class="max-h-[85vh] max-w-full rounded-2xl border border-white/20" />
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/80 items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-panel border border-gold/30 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="loginTitle" class="text-xl font-extrabold text-gold">دخول الإدارة</h3>
+        <button onclick="closeAdminLogin()" class="w-9 h-9 rounded-xl bg-panel2 text-gray-300 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <p id="loginDesc" class="text-xs text-gray-400">أدخل كلمة السر للوصول إلى لوحة التحكم.</p>
+      <input id="adminPassInput" type="password" placeholder="••••••••" class="w-full rounded-xl bg-charcoal border border-white/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+      <div id="loginError" class="hidden text-xs text-red-400">كلمة السر غير صحيحة.</div>
+      <button onclick="loginAdmin()" id="loginSubmitBtn" class="w-full py-3 rounded-xl gold-grad text-charcoal font-extrabold text-sm cursor-pointer">
+        دخول
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/85 overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-3xl mx-auto rounded-3xl bg-panel border border-gold/30 p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <h3 id="panelTitle" class="text-xl sm:text-2xl font-extrabold text-gold">لوحة تحكم الإدارة</h3>
+          <p id="panelSub" class="text-xs text-gray-400">إدارة الحجوزات ونشر الصور ورمز QR</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeAdminPanel()" id="logoutBtn" class="px-3 py-2 rounded-xl bg-red-500/20 border border-red-500/40 text-red-200 text-xs font-bold cursor-pointer">
+            تسجيل الخروج
+          </button>
+          <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-panel2 text-gray-300 hover:text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="tabBookings" onclick="switchAdminTab('bookings')" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"></button>
+        <button id="tabGallery" onclick="switchAdminTab('gallery')" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"></button>
+        <button id="tabQr" onclick="switchAdminTab('qr')" class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"></button>
+      </div>
+
+      <div id="adminBookingsView" class="space-y-4"></div>
+      <div id="adminGalleryView" class="hidden space-y-5"></div>
+
+      <div id="adminQrView" class="hidden space-y-4">
+        <div class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
+          <label id="qrUrlLabel" class="block text-xs text-gray-300 font-bold">رابط الموقع المنشور (https://)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="qrUrlInput" type="url" dir="ltr" class="flex-1 rounded-xl bg-panel border border-white/15 px-3.5 py-2.5 text-sm outline-none focus:border-gold" />
+            <button onclick="renderQrCode()" id="qrGenBtn" class="px-4 py-2.5 rounded-xl gold-grad text-charcoal font-bold text-sm cursor-pointer">
+              تحديث الرمز
+            </button>
+          </div>
+        </div>
+
+        <div id="qrPrintArea" class="rounded-2xl bg-white text-charcoal p-6 flex flex-col items-center justify-center gap-3">
+          <div class="font-extrabold text-lg" id="qrCardTitle">صالون الأناقة للحلاقة</div>
+          <div id="qrRealHolder" class="p-2 bg-white rounded-xl"></div>
+          <div id="qrCardCaption" class="text-xs text-gray-600 text-center">طريق تنيور، أمام مقهى أرابيسك • +216 24 347 399</div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="downloadQrPng()" id="qrDownloadBtn" class="flex-1 py-3 rounded-xl gold-grad text-charcoal font-extrabold text-sm cursor-pointer">
+            تحميل كصورة PNG
+          </button>
+          <button onclick="window.print()" id="qrPrintBtn" class="flex-1 py-3 rounded-xl bg-panel2 border border-white/15 text-white font-bold text-sm hover:border-gold cursor-pointer">
+            طباعة البطاقة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = 'admin123';
+    const STORAGE_BOOKINGS = 'salon_elegance_bookings_v1';
+    const STORAGE_GALLERY = 'salon_elegance_gallery_v1';
+
+    let lang = 'ar';
+    let currentFilter = 'all';
+    let currentAdminTab = 'bookings';
+
+    const SERVICES = [
+      { id: 'haircut', ar: 'قص شعر عصري', fr: 'Coupe moderne', price: '20 DT', dur: '30 min' },
+      { id: 'beard', ar: 'تهذيب اللحية بالشفرة', fr: 'Taille de barbe', price: '15 DT', dur: '20 min' },
+      { id: 'combo', ar: 'باقة كاملة (شعر + لحية)', fr: 'Pack complet', price: '30 DT', dur: '50 min' },
+      { id: 'care', ar: 'عناية وتنظيف البشرة', fr: 'Soin visage', price: '25 DT', dur: '35 min' },
+      { id: 'kids', ar: 'حلاقة أطفال', fr: 'Coupe enfant', price: '15 DT', dur: '25 min' },
+      { id: 'keratin', ar: 'بروتين / عناية بالشعر', fr: 'Soin capillaire', price: '45 DT', dur: '60 min' }
+    ];
+
+    const DEFAULT_GALLERY = [
+      { id: 'g1', cat: 'hair', captionAr: 'تدريج عصري', captionFr: 'Dégradé moderne', url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g2', cat: 'beard', captionAr: 'تحديد لحية دقيق', captionFr: 'Barbe tracée', url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g3', cat: 'salon', captionAr: 'ركن الحلاقة', captionFr: 'Espace coiffure', url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g4', cat: 'hair', captionAr: 'قصة كلاسيكية', captionFr: 'Coupe classique', url: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g5', cat: 'beard', captionAr: 'عناية بالمنشفة الساخنة', captionFr: 'Serviette chaude', url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80' },
+      { id: 'g6', cat: 'salon', captionAr: 'أجواء الصالون', captionFr: 'Ambiance salon', url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const I18N = {
+      ar: {
+        dir: 'rtl', langBtn: 'FR', brandName: 'صالون الأناقة للحلاقة', brandSub: 'للرجل العصري',
+        navServices: 'الخدمات', navGallery: 'معرض الصور', navBooking: 'احجز الآن', adminBtn: 'دخول الإدارة',
+        heroBadge: 'حلاقة وتهذيب احترافي', heroTitle: 'أناقتك تبدأ من <span class="text-gold">تفاصيل دقيقة</span>',
+        heroDesc: 'نجمع بين خبرة الحلاقة الكلاسيكية واللمسات العصرية في أجواء مريحة ونظيفة. احجز موعدك بسهولة أو تصفح أعمالنا.',
+        ctaBook: 'احجز موعدك الآن', ctaQr: 'رمز QR للزبائن', servicesTitle: 'الخدمات والأسعار',
+        servicesSub: 'اختر الخدمة المناسبة للانتقال مباشرة إلى الحجز', galleryTitle: 'معرض الصور',
+        gallerySub: 'نماذج من قصات الشعر وتهذيب اللحية داخل الصالون', bookingTitle: 'احجز موعدك الآن',
+        bookingDesc: 'اختر الخدمة والوقت المناسب لك، وسنقوم بتأكيد حجزك في أقرب وقت. يسعدنا استقبالك دائماً!',
+        addrLabel: 'العنوان', addrValue: 'طريق تنيور، أمام مقهى أرابيسك، صفاقس / تونس',
+        phoneLabel: 'الهاتف', hoursLabel: 'أوقات العمل', hoursDays: 'الإثنين - السبت', hoursSun: 'الأحد',
+        lblName: 'الاسم الكامل', lblPhone: 'رقم الهاتف', lblService: 'الخدمة', lblDate: 'التاريخ', lblTime: 'الوقت',
+        btnSubmitBooking: 'تأكيد الحجز', bookingSuccess: 'تم تسجيل طلب حجزك بنجاح! سنتصل بك لتأكيد الموعد.',
+        loginTitle: 'دخول الإدارة', loginDesc: 'أدخل كلمة السر للوصول إلى لوحة التحكم.', loginError: 'كلمة السر غير صحيحة.',
+        loginSubmitBtn: 'دخول', panelTitle: 'لوحة تحكم الإدارة', panelSub: 'إدارة الحجوزات ونشر الصور ورمز QR',
+        logoutBtn: 'تسجيل الخروج', tabBookings: 'الطلبات', tabGallery: 'معرض الصور', tabQr: 'رمز QR',
+        qrUrlLabel: 'رابط الموقع المنشور (https://)', qrGenBtn: 'تحديث الرمز',
+        qrCardTitle: 'صالون الأناقة للحلاقة', qrCardCaption: 'طريق تنيور، أمام مقهى أرابيسك • +216 24 347 399',
+        qrDownloadBtn: 'تحميل كصورة PNG', qrPrintBtn: 'طباعة البطاقة', custQrTitle: 'امسح الرمز لفتح الموقع',
+        filters: { all: 'الكل', hair: 'قصات شعر', beard: 'اللحية', salon: 'الصالون' }
+      },
+      fr: {
+        dir: 'ltr', langBtn: 'AR', brandName: 'Salon Élégance', brandSub: 'Pour l’homme moderne',
+        navServices: 'Services', navGallery: 'Galerie', navBooking: 'Réserver', adminBtn: 'Admin',
+        heroBadge: 'Coiffure & Barbe', heroTitle: 'Votre style commence par <span class="text-gold">des détails précis</span>',
+        heroDesc: 'Expertise classique et touches modernes dans un cadre propre et accueillant. Réservez en quelques secondes.',
+        ctaBook: 'Réserver maintenant', ctaQr: 'QR Code clients', servicesTitle: 'Services & Tarifs',
+        servicesSub: 'Choisissez une prestation pour remplir le formulaire de réservation', galleryTitle: 'Galerie',
+        gallerySub: 'Aperçu de nos coupes, tailles de barbe et du salon', bookingTitle: 'Réservez votre rendez-vous',
+        bookingDesc: 'Choisissez le service et l’horaire souhaités, nous confirmerons rapidement votre demande.',
+        addrLabel: 'Adresse', addrValue: 'Rue Tanyour, en face de Café Arabesque, Sfax / Tunisie',
+        phoneLabel: 'Téléphone', hoursLabel: 'Horaires', hoursDays: 'Lundi - Samedi', hoursSun: 'Dimanche',
+        lblName: 'Nom complet', lblPhone: 'Téléphone', lblService: 'Service', lblDate: 'Date', lblTime: 'Heure',
+        btnSubmitBooking: 'Confirmer la réservation', bookingSuccess: 'Votre demande de réservation a bien été enregistrée !',
+        loginTitle: 'Connexion Admin', loginDesc: 'Entrez le mot de passe pour accéder au tableau de bord.', loginError: 'Mot de passe incorrect.',
+        loginSubmitBtn: 'Connexion', panelTitle: 'Tableau de bord Admin', panelSub: 'Gestion des réservations, galerie et QR code',
+        logoutBtn: 'Déconnexion', tabBookings: 'Réservations', tabGallery: 'Galerie', tabQr: 'Code QR',
+        qrUrlLabel: 'Lien du site publié (https://)', qrGenBtn: 'Mettre à jour',
+        qrCardTitle: 'Salon Élégance', qrCardCaption: 'Rue Tanyour, en face de Café Arabesque • +216 24 347 399',
+        qrDownloadBtn: 'Télécharger PNG', qrPrintBtn: 'Imprimer la carte', custQrTitle: 'Scannez pour ouvrir le site',
+        filters: { all: 'Tout', hair: 'Coupes', beard: 'Barbe', salon: 'Salon' }
+      }
+    };
+
+    function getBookings() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS) || '[]'); } catch { return []; }
+    }
+    function saveBookings(list) { localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(list)); }
+    function getGallery() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_GALLERY) || 'null');
+        return Array.isArray(raw) && raw.length ? raw : DEFAULT_GALLERY.slice();
+      } catch { return DEFAULT_GALLERY.slice(); }
+    }
+    function saveGallery(list) { localStorage.setItem(STORAGE_GALLERY, JSON.stringify(list)); }
+
+    function toggleLang() { lang = lang === 'ar' ? 'fr' : 'ar'; applyLang(); }
+
+    function applyLang() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('brandName').textContent = t.brandName;
+      document.getElementById('brandSub').textContent = t.brandSub;
+      document.getElementById('footerBrand').textContent = t.brandName;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+      const ids = [
+        'heroBadge', 'heroDesc', 'ctaBook', 'servicesTitle', 'servicesSub', 'galleryTitle', 'gallerySub',
+        'bookingTitle', 'bookingDesc', 'addrLabel', 'addrValue', 'phoneLabel', 'hoursLabel', 'hoursDays',
+        'hoursSun', 'lblName', 'lblPhone', 'lblService', 'lblDate', 'lblTime', 'btnSubmitBooking',
+        'loginTitle', 'loginDesc', 'loginError', 'loginSubmitBtn', 'panelTitle', 'panelSub', 'logoutBtn',
+        'qrUrlLabel', 'qrGenBtn', 'qrCardTitle', 'qrCardCaption', 'qrDownloadBtn', 'qrPrintBtn', 'custQrTitle'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && t[id]) el.textContent = t[id];
+      });
+      document.getElementById('heroTitle').innerHTML = t.heroTitle;
+      renderServices();
+      renderGalleryFilters();
+      renderGallery();
+      renderAdminTabs();
+      if (!document.getElementById('adminPanelModal').classList.contains('hidden')) renderAdminView();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const select = document.getElementById('bService');
+      const prevVal = select.value;
+      grid.innerHTML = SERVICES.map(s => `
+        <div class="rounded-2xl bg-panel border border-white/10 p-5 flex flex-col justify-between hover:border-gold/50 transition">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <h3 class="font-bold text-base sm:text-lg">${lang === 'ar' ? s.ar : s.fr}</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-gold/15 text-gold font-extrabold text-xs whitespace-nowrap">${s.price}</span>
+            </div>
+            <div class="text-xs text-gray-400 mb-4">${s.dur}</div>
+          </div>
+          <button onclick="pickService('${s.id}')" class="w-full py-2.5 rounded-xl bg-panel2 border border-white/10 text-xs sm:text-sm font-bold hover:border-gold hover:text-gold transition cursor-pointer">
+            ${lang === 'ar' ? 'اختيار الخدمة' : 'Choisir'}
+          </button>
+        </div>
+      `).join('');
+      select.innerHTML = SERVICES.map(s => `<option value="${s.id}">${lang === 'ar' ? s.ar : s.fr} (${s.price})</option>`).join('');
+      if (prevVal) select.value = prevVal;
+    }
+
+    function pickService(id) {
+      document.getElementById('bService').value = id;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderGalleryFilters() {
+      const t = I18N[lang].filters;
+      const wrap = document.getElementById('galleryFilters');
+      wrap.innerHTML = Object.entries(t).map(([key, label]) => {
+        const active = currentFilter === key;
+        return `<button onclick="setFilter('${key}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${active ? 'gold-grad text-charcoal' : 'bg-panel border border-white/10 text-gray-300'}">${label}</button>`;
+      }).join('');
+    }
+
+    function setFilter(key) { currentFilter = key; renderGalleryFilters(); renderGallery(); }
+
+    function renderGallery() {
+      const items = getGallery().filter(item => currentFilter === 'all' || item.cat === currentFilter);
+      document.getElementById('galleryGrid').innerHTML = items.map(item => `
+        <button onclick="openLightbox('${item.url.replace(/'/g, "\\'")}')" class="group relative rounded-2xl overflow-hidden bg-panel border border-white/10 aspect-[4/3] cursor-pointer text-start">
+          <img src="${item.url}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-xs font-semibold text-white">
+            ${lang === 'ar' ? (item.captionAr || '') : (item.captionFr || item.captionAr || '')}
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openLightbox(url) {
+      document.getElementById('lightboxImg').src = url;
+      const el = document.getElementById('lightbox');
+      el.classList.remove('hidden'); el.classList.add('flex');
+    }
+    function closeLightbox() {
+      const el = document.getElementById('lightbox');
+      el.classList.add('hidden'); el.classList.remove('flex');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const bookings = getBookings();
+      bookings.unshift({
+        id: 'bk_' + Date.now(),
+        name: document.getElementById('bName').value.trim(),
+        phone: document.getElementById('bPhone').value.trim(),
+        service: document.getElementById('bService').value,
+        date: document.getElementById('bDate').value,
+        time: document.getElementById('bTime').value,
+        status: 'pending'
+      });
+      saveBookings(bookings);
+      const msg = document.getElementById('bookingMsg');
+      msg.textContent = I18N[lang].bookingSuccess;
+      msg.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function openAdminModal() {
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('adminPassInput').value = '';
+      const el = document.getElementById('adminLoginModal');
+      el.classList.remove('hidden'); el.classList.add('flex');
+    }
+    function closeAdminLogin() {
+      const el = document.getElementById('adminLoginModal');
+      el.classList.add('hidden'); el.classList.remove('flex');
+    }
+    function loginAdmin() {
+      if (document.getElementById('adminPassInput').value !== ADMIN_PASS) {
+        document.getElementById('loginError').classList.remove('hidden');
+        return;
+      }
+      closeAdminLogin();
+      const panel = document.getElementById('adminPanelModal');
+      panel.classList.remove('hidden'); panel.classList.add('block');
+      switchAdminTab('bookings');
+    }
+    function closeAdminPanel() {
+      const panel = document.getElementById('adminPanelModal');
+      panel.classList.add('hidden'); panel.classList.remove('block');
+    }
+
+    function switchAdminTab(tab) { currentAdminTab = tab; renderAdminTabs(); renderAdminView(); }
+
+    function renderAdminTabs() {
+      const bookings = getBookings();
+      const gallery = getGallery();
+      const activeCls = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold gold-grad text-charcoal flex items-center gap-2 cursor-pointer';
+      const inactiveCls = 'px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal border border-white/10 text-gray-300 hover:text-gold flex items-center gap-2 cursor-pointer';
+      const bTab = document.getElementById('tabBookings');
+      const gTab = document.getElementById('tabGallery');
+      const qTab = document.getElementById('tabQr');
+      bTab.className = currentAdminTab === 'bookings' ? activeCls : inactiveCls;
+      gTab.className = currentAdminTab === 'gallery' ? activeCls : inactiveCls;
+      qTab.className = currentAdminTab === 'qr' ? activeCls : inactiveCls;
+      bTab.textContent = `${I18N[lang].tabBookings} (${bookings.length})`;
+      gTab.textContent = `${I18N[lang].tabGallery} (${gallery.length})`;
+      qTab.textContent = I18N[lang].tabQr;
+    }
+
+    function renderAdminView() {
+      document.getElementById('adminBookingsView').classList.toggle('hidden', currentAdminTab !== 'bookings');
+      document.getElementById('adminGalleryView').classList.toggle('hidden', currentAdminTab !== 'gallery');
+      document.getElementById('adminQrView').classList.toggle('hidden', currentAdminTab !== 'qr');
+      if (currentAdminTab === 'bookings') renderAdminBookings();
+      if (currentAdminTab === 'gallery') renderAdminGallery();
+      if (currentAdminTab === 'qr') {
+        const input = document.getElementById('qrUrlInput');
+        if (!input.value && window.location.href.startsWith('http')) input.value = window.location.href;
+        renderQrCode();
+      }
+    }
+
+    function renderAdminBookings() {
+      const bookings = getBookings();
+      const pending = bookings.filter(b => b.status === 'pending').length;
+      const box = document.getElementById('adminBookingsView');
+      const stats = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-3 text-sm font-bold">${lang === 'ar' ? 'إجمالي الطلبات:' : 'Total:'} <span class="text-gold">${bookings.length}</span></div>
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-3 text-sm font-bold">${lang === 'ar' ? 'قيد الانتظار:' : 'En attente:'} <span class="text-gold">${pending}</span></div>
+        </div>
+        <button onclick="clearProcessedBookings()" class="w-full py-2.5 rounded-xl bg-charcoal border border-white/10 text-xs font-bold hover:border-gold cursor-pointer">
+          ${lang === 'ar' ? 'مسح المؤكدة والملغاة' : 'Supprimer confirmées / annulées'}
+        </button>
+      `;
+      if (!bookings.length) {
+        box.innerHTML = stats + `<div class="rounded-2xl border border-dashed border-white/15 p-10 text-center text-gray-400 text-sm">${lang === 'ar' ? 'لا توجد طلبات حجز حالياً.' : 'Aucune réservation.'}</div>`;
+        return;
+      }
+      box.innerHTML = stats + `<div class="space-y-3">${bookings.map(b => {
+        const srv = SERVICES.find(s => s.id === b.service);
+        const srvName = srv ? (lang === 'ar' ? srv.ar : srv.fr) : b.service;
+        return `
+          <div class="rounded-2xl bg-charcoal border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm">${b.name} • <span class="text-gold" dir="ltr">${b.phone}</span></div>
+              <div class="text-xs text-gray-400 mt-1">${srvName} — ${b.date} ${b.time}</div>
+              <div class="text-xs mt-1 font-semibold ${b.status === 'confirmed' ? 'text-emerald-400' : b.status === 'cancelled' ? 'text-red-400' : 'text-amber-300'}">${b.status}</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="setBookingStatus('${b.id}','confirmed')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold cursor-pointer">✓</button>
+              <button onclick="setBookingStatus('${b.id}','cancelled')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold cursor-pointer">✕</button>
+              <button onclick="deleteBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-bold cursor-pointer">🗑</button>
+            </div>
+          </div>`;
+      }).join('')}</div>`;
+    }
+
+    function setBookingStatus(id, status) { saveBookings(getBookings().map(b => b.id === id ? { ...b, status } : b)); renderAdminTabs(); renderAdminBookings(); }
+    function deleteBooking(id) { saveBookings(getBookings().filter(b => b.id !== id)); renderAdminTabs(); renderAdminBookings(); }
+    function clearProcessedBookings() { saveBookings(getBookings().filter(b => b.status === 'pending')); renderAdminTabs(); renderAdminBookings(); }
+
+    function renderAdminGallery() {
+      const gallery = getGallery();
+      document.getElementById('adminGalleryView').innerHTML = `
+        <form onsubmit="addGalleryPhoto(event)" class="rounded-2xl bg-charcoal border border-white/10 p-4 space-y-3">
+          <div class="font-bold text-sm text-gold">${lang === 'ar' ? 'إضافة صورة جديدة' : 'Ajouter une photo'}</div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="gCaption" type="text" placeholder="${lang === 'ar' ? 'وصف الصورة' : 'Légende'}" class="rounded-xl bg-panel border border-white/15 px-3 py-2 text-sm outline-none" />
+            <select id="gCat" class="rounded-xl bg-panel border border-white/15 px-3 py-2 text-sm outline-none">
+              <option value="hair">${lang === 'ar' ? 'قصات شعر' : 'Coupes'}</option>
+              <option value="beard">${lang === 'ar' ? 'اللحية' : 'Barbe'}</option>
+              <option value="salon">${lang === 'ar' ? 'الصالون' : 'Salon'}</option>
+            </select>
+          </div>
+          <input id="gUrl" type="url" placeholder="https://..." class="w-full rounded-xl bg-panel border border-white/15 px-3 py-2 text-sm outline-none" dir="ltr" />
+          <input id="gFile" type="file" accept="image/*" class="w-full text-xs text-gray-300" />
+          <button type="submit" class="w-full py-2.5 rounded-xl gold-grad text-charcoal font-bold text-sm cursor-pointer">${lang === 'ar' ? 'نشر في المعرض' : 'Publier'}</button>
+        </form>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          ${gallery.map(item => `
+            <div class="relative rounded-xl overflow-hidden border border-white/10 bg-charcoal">
+              <img src="${item.url}" alt="" class="w-full h-28 object-cover" />
+              <button onclick="deleteGalleryPhoto('${item.id}')" class="absolute top-2 left-2 w-7 h-7 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">✕</button>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function addGalleryPhoto(e) {
+      e.preventDefault();
+      const caption = document.getElementById('gCaption').value.trim() || (lang === 'ar' ? 'صورة جديدة' : 'Nouvelle photo');
+      const cat = document.getElementById('gCat').value;
+      const urlInput = document.getElementById('gUrl').value.trim();
+      const fileInput = document.getElementById('gFile');
+      const pushItem = (url) => {
+        const list = getGallery();
+        list.unshift({ id: 'g_' + Date.now(), cat, captionAr: caption, captionFr: caption, url });
+        saveGallery(list); renderGallery(); renderAdminTabs(); renderAdminGallery();
+      };
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => pushItem(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput) pushItem(urlInput);
+    }
+
+    function deleteGalleryPhoto(id) {
+      saveGallery(getGallery().filter(item => item.id !== id));
+      renderGallery(); renderAdminTabs(); renderAdminGallery();
+    }
+
+    function buildQrInto(holder, url) {
+      holder.innerHTML = '';
+      if (window.QRCode) {
+        new QRCode(holder, {
+          text: url, width: 210, height: 210,
+          colorDark: '#111113', colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      } else {
+        const img = document.createElement('img');
+        img.width = 210; img.height = 210; img.alt = 'QR Code';
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(url);
+        holder.appendChild(img);
+      }
+    }
+
+    function renderQrCode() {
+      const url = (document.getElementById('qrUrlInput').value || '').trim();
+      const holder = document.getElementById('qrRealHolder');
+      if (!url || !url.startsWith('http')) {
+        holder.innerHTML = '<div class="text-xs text-red-600 p-4">أدخل رابط https:// بعد رفع الموقع</div>';
+        return;
+      }
+      buildQrInto(holder, url);
+    }
+
+    function downloadQrPng() {
+      const holder = document.getElementById('qrRealHolder');
+      const canvas = holder.querySelector('canvas');
+      const img = holder.querySelector('img');
+      const link = document.createElement('a');
+      link.download = 'salon-elegance-qr.png';
+      if (canvas) { link.href = canvas.toDataURL('image/png'); link.click(); }
+      else if (img && img.src) { link.href = img.src; link.click(); }
+    }
+
+    function openCustomerQr() {
+      const url = window.location.href.startsWith('http') ? window.location.href : 'https://example.com';
+      buildQrInto(document.getElementById('custQrBox'), url);
+      document.getElementById('custQrNote').textContent = url;
+      const el = document.getElementById('customerQrModal');
+      el.classList.remove('hidden'); el.classList.add('flex');
+    }
+    function closeCustomerQr() {
+      const el = document.getElementById('customerQrModal');
+      el.classList.add('hidden'); el.classList.remove('flex');
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
