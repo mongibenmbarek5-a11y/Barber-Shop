@@ -5,34 +5,68 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Salon Élégance — صفاقس</title>
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#f5f5f5;margin:0;padding:24px;line-height:1.6}
-    .card{max-width:520px;margin:40px auto;background:#1c1c1c;border:1px solid #d4af37;border-radius:16px;padding:24px}
-    h1{margin:0 0 8px;color:#d4af37;font-size:1.6rem}
-    a.btn{display:inline-block;margin-top:14px;background:#d4af37;color:#111;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700}
-    .admin{margin-top:24px;padding-top:16px;border-top:1px solid #333;font-size:.9rem;color:#ccc}
-    input,button{padding:8px 10px;border-radius:8px;border:1px solid #444;background:#111;color:#fff}
-    button{background:#d4af37;color:#111;border:none;font-weight:700;cursor:pointer}
+    body{margin:0;background:#111;color:#f5f5f5;font-family:system-ui,sans-serif;padding:20px}
+    .card{max-width:460px;margin:24px auto;background:#1b1b1b;border:1px solid #d4af37;border-radius:14px;padding:22px}
+    h1{margin:0 0 8px;color:#d4af37}
+    .btn{display:inline-block;background:#d4af37;color:#111;font-weight:700;border:0;border-radius:8px;padding:10px 16px;text-decoration:none;cursor:pointer}
+    input{padding:10px;border-radius:8px;border:1px solid #444;background:#121212;color:#fff;width:100%;box-sizing:border-box;margin:8px 0}
+    .row{display:flex;gap:8px;align-items:center}
+    #adminPanel{display:none;margin-top:18px;border-top:1px solid #333;padding-top:14px}
+    ul{padding:0 18px 0 0;margin:8px 0}
+    li{margin:6px 0;display:flex;justify-content:space-between;gap:8px}
+    .del{background:#3a1d1d;color:#ffb4b4;border:0;border-radius:6px;padding:4px 8px;cursor:pointer}
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Salon Élégance</h1>
-    <p>صالون حلاقة — صفاقس، تونس</p>
-    <p>الهاتف: <strong dir="ltr">+216 24 347 399</strong></p>
-    <a class="btn" href="tel:+21624347399">اتصل للحجز</a>
+    <div>صالون حلاقة — صفاقس، تونس</div>
+    <div>الهاتف: +216 24 347 399</div>
+    <p><a class="btn" href="tel:+21624347399">اتصل للحجز</a></p>
 
-    <div class="admin">
-      <strong>دخول الإدارة</strong><br />
+    <h3>دخول الإدارة</h3>
+    <div class="row">
       <input id="pass" type="password" placeholder="كلمة المرور" />
-      <button type="button" onclick="checkAdmin()">دخول</button>
-      <p id="msg"></p>
+      <button class="btn" type="button" onclick="login()">دخول</button>
+    </div>
+    <div id="msg"></div>
+
+    <div id="adminPanel">
+      <h4>إدارة المواعيد (محلياً على هذا الجهاز)</h4>
+      <div class="row">
+        <input id="appt" type="text" placeholder="مثال: أحمد — حلاقة 16:00" />
+        <button class="btn" type="button" onclick="addAppt()">إضافة</button>
+      </div>
+      <ul id="list"></ul>
     </div>
   </div>
+
   <script>
-    function checkAdmin() {
-      const val = document.getElementById('pass').value;
-      const msg = document.getElementById('msg');
-      msg.textContent = val === 'admin123' ? 'تم الدخول إلى لوحة الإدارة.' : 'كلمة المرور غير صحيحة.';
+    const KEY = "elegance_appts";
+    function login(){
+      const p = document.getElementById("pass").value;
+      const msg = document.getElementById("msg");
+      if(p === "admin123"){
+        msg.textContent = "تم الدخول إلى لوحة الإدارة.";
+        document.getElementById("adminPanel").style.display = "block";
+        render();
+      } else {
+        msg.textContent = "كلمة المرور غير صحيحة.";
+      }
+    }
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch{ return []; } }
+    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
+    function addAppt(){
+      const inp = document.getElementById("appt");
+      const v = inp.value.trim();
+      if(!v) return;
+      const arr = load(); arr.push(v); save(arr); inp.value=""; render();
+    }
+    function removeAppt(i){ const arr = load(); arr.splice(i,1); save(arr); render(); }
+    function render(){
+      const ul = document.getElementById("list");
+      const arr = load();
+      ul.innerHTML = arr.map((x,i)=>`<li><span>${x}</span><button class="del" onclick="removeAppt(${i})">حذف</button></li>`).join("");
     }
   </script>
 </body>
