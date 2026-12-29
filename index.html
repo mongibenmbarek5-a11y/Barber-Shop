@@ -3,71 +3,231 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Salon Élégance — صفاقس</title>
+  <title>Salon Élégance — حجز المواعيد</title>
   <style>
-    body{margin:0;background:#111;color:#f5f5f5;font-family:system-ui,sans-serif;padding:20px}
-    .card{max-width:460px;margin:24px auto;background:#1b1b1b;border:1px solid #d4af37;border-radius:14px;padding:22px}
-    h1{margin:0 0 8px;color:#d4af37}
-    .btn{display:inline-block;background:#d4af37;color:#111;font-weight:700;border:0;border-radius:8px;padding:10px 16px;text-decoration:none;cursor:pointer}
-    input{padding:10px;border-radius:8px;border:1px solid #444;background:#121212;color:#fff;width:100%;box-sizing:border-box;margin:8px 0}
-    .row{display:flex;gap:8px;align-items:center}
-    #adminPanel{display:none;margin-top:18px;border-top:1px solid #333;padding-top:14px}
-    ul{padding:0 18px 0 0;margin:8px 0}
-    li{margin:6px 0;display:flex;justify-content:space-between;gap:8px}
-    .del{background:#3a1d1d;color:#ffb4b4;border:0;border-radius:6px;padding:4px 8px;cursor:pointer}
+    :root{--bg:#111;--card:#1b1b1b;--gold:#d4af37;--text:#f5f5f5;--muted:#b9b9b9;--line:#333}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;padding:18px}
+    .wrap{max-width:540px;margin:16px auto}
+    .card{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:22px;margin-bottom:16px}
+    h1{margin:0 0 6px;color:var(--gold);font-size:28px}
+    .meta{color:var(--muted);font-size:14px;line-height:1.7}
+    .btn{display:inline-block;background:var(--gold);color:#111;font-weight:700;border:0;border-radius:10px;padding:11px 16px;text-decoration:none;cursor:pointer;font-size:14px}
+    .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+    .btn-danger{background:#4a1d1d;color:#ffbcbc;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+    .btn-ok{background:#1b4332;color:#b7e4c7;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+    label{display:block;margin:12px 0 6px;font-size:14px;color:var(--gold)}
+    input,select{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #444;background:#121212;color:#fff;font-size:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .service-item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+    .booking{background:#141414;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+    .booking-top{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+    .status{font-size:12px;padding:3px 8px;border-radius:999px;background:#2b2b2b;color:var(--gold)}
+    .msg{margin-top:10px;color:#8ef5b5;font-size:14px}
+    .err{margin-top:10px;color:#ff9b9b;font-size:14px}
+    #adminSection{display:none}
+    .admin-toggle{text-align:center;margin-top:8px}
+    .admin-toggle button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Salon Élégance</h1>
-    <div>صالون حلاقة — صفاقس، تونس</div>
-    <div>الهاتف: +216 24 347 399</div>
-    <p><a class="btn" href="tel:+21624347399">اتصل للحجز</a></p>
-
-    <h3>دخول الإدارة</h3>
-    <div class="row">
-      <input id="pass" type="password" placeholder="كلمة المرور" />
-      <button class="btn" type="button" onclick="login()">دخول</button>
-    </div>
-    <div id="msg"></div>
-
-    <div id="adminPanel">
-      <h4>إدارة المواعيد (محلياً على هذا الجهاز)</h4>
-      <div class="row">
-        <input id="appt" type="text" placeholder="مثال: أحمد — حلاقة 16:00" />
-        <button class="btn" type="button" onclick="addAppt()">إضافة</button>
+  <div class="wrap">
+    <!-- واجهة الزبون -->
+    <div id="clientSection" class="card">
+      <h1>Salon Élégance</h1>
+      <div class="meta">
+        صالون حلاقة — صفاقس، تونس<br />
+        الهاتف: <strong dir="ltr">+216 24 347 399</strong>
       </div>
-      <ul id="list"></ul>
+      <div class="row">
+        <a class="btn" href="tel:+21624347399">اتصل للحجز</a>
+      </div>
+
+      <h3 style="margin-top:20px;color:var(--gold)">الأسعار والخدمات</h3>
+      <div id="clientServices"></div>
+
+      <h3 style="margin-top:20px;color:var(--gold)">احجز موعدك</h3>
+      <form onsubmit="submitBooking(event)">
+        <label>الاسم الكامل</label>
+        <input id="cName" required placeholder="مثال: كريم بن صالح" />
+
+        <label>رقم الهاتف</label>
+        <input id="cPhone" required placeholder="مثال: 20123456" />
+
+        <label>الخدمة</label>
+        <select id="cService"></select>
+
+        <label>اليوم والوقت</label>
+        <input id="cTime" type="datetime-local" required />
+
+        <div class="row">
+          <button class="btn" type="submit">تأكيد طلب الموعد</button>
+        </div>
+        <div id="cMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <!-- بوابة دخول الإدارة -->
+    <div id="loginCard" class="card" style="display:none">
+      <h3 style="margin:0 0 8px;color:var(--gold)">دخول الإدارة (تحكم كامل)</h3>
+      <input id="adminPass" type="password" placeholder="أدخل كلمة المرور" />
+      <div class="row">
+        <button class="btn" type="button" onclick="adminLogin()">دخول</button>
+        <button class="btn btn-ghost" type="button" onclick="backToClient()">العودة لصفحة الزبائن</button>
+      </div>
+      <div id="loginErr" class="err"></div>
+    </div>
+
+    <!-- لوحة تحكم الأدمن -->
+    <div id="adminSection" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h2 style="margin:0;color:var(--gold)">لوحة تحكم الأدمن</h2>
+        <button class="btn btn-ghost" type="button" onclick="logoutAdmin()">خروج</button>
+      </div>
+
+      <h3 style="margin-top:18px;color:var(--gold)">إدارة المواعيد</h3>
+      <div id="adminBookings"></div>
+
+      <h3 style="margin-top:22px;color:var(--gold)">إضافة / تعديل خدمة وسعر</h3>
+      <div class="row">
+        <input id="sName" placeholder="اسم الخدمة (مثال: حلاقة + لحية)" style="flex:2;min-width:160px" />
+        <input id="sPrice" placeholder="السعر (مثال: 25 د.ت)" style="flex:1;min-width:110px" />
+        <button class="btn" type="button" onclick="addService()">حفظ</button>
+      </div>
+      <div id="adminServices" style="margin-top:10px"></div>
+    </div>
+
+    <div class="admin-toggle">
+      <button type="button" onclick="openLogin()">دخول الإدارة</button>
     </div>
   </div>
 
   <script>
-    const KEY = "elegance_appts";
-    function login(){
-      const p = document.getElementById("pass").value;
-      const msg = document.getElementById("msg");
+    const BOOKINGS_KEY = "elegance_bookings_v1";
+    const SERVICES_KEY = "elegance_services_v1";
+    const DEFAULT_SERVICES = [
+      { name: "حلاقة شعر", price: "15 د.ت" },
+      { name: "تهذيب لحية", price: "10 د.ت" },
+      { name: "حلاقة + لحية + عناية", price: "25 د.ت" }
+    ];
+
+    function loadJSON(key, fallback){
+      try{ return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch{ return fallback; }
+    }
+    function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+    function renderServices(){
+      const services = loadJSON(SERVICES_KEY, DEFAULT_SERVICES);
+      const select = document.getElementById("cService");
+      const clientBox = document.getElementById("clientServices");
+      const adminBox = document.getElementById("adminServices");
+
+      select.innerHTML = services.map(s => `<option value="${esc(s.name)} (${esc(s.price)})">${esc(s.name)} — ${esc(s.price)}</option>`).join("");
+      clientBox.innerHTML = services.map(s => `<div class="service-item"><span>${esc(s.name)}</span><strong>${esc(s.price)}</strong></div>`).join("");
+      adminBox.innerHTML = services.map((s, i) => `
+        <div class="service-item">
+          <span>${esc(s.name)} — <strong>${esc(s.price)}</strong></span>
+          <button class="btn-danger" onclick="delService(${i})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function submitBooking(e){
+      e.preventDefault();
+      const bookings = loadJSON(BOOKINGS_KEY, []);
+      bookings.unshift({
+        id: Date.now(),
+        name: document.getElementById("cName").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        service: document.getElementById("cService").value,
+        time: document.getElementById("cTime").value,
+        status: "قيد الانتظار"
+      });
+      saveJSON(BOOKINGS_KEY, bookings);
+      e.target.reset();
+      document.getElementById("cMsg").textContent = "تم إرسال طلب موعدك بنجاح. سيتواصل معك الصالون لتأكيده.";
+      renderBookings();
+    }
+
+    function renderBookings(){
+      const bookings = loadJSON(BOOKINGS_KEY, []);
+      const box = document.getElementById("adminBookings");
+      if(!bookings.length){
+        box.innerHTML = `<div class="meta">لا توجد مواعيد مسجلة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = bookings.map((b, i) => `
+        <div class="booking">
+          <div class="booking-top">
+            <span>${esc(b.name)} (${esc(b.phone)})</span>
+            <span class="status">${esc(b.status)}</span>
+          </div>
+          <div class="meta">${esc(b.service)} — ${esc(b.time.replace("T"," "))}</div>
+          <div class="row">
+            <button class="btn-ok" onclick="setStatus(${i}, 'مؤكد')">تأكيد</button>
+            <button class="btn-danger" onclick="delBooking(${i})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setStatus(i, status){
+      const bookings = loadJSON(BOOKINGS_KEY, []);
+      if(bookings[i]){ bookings[i].status = status; saveJSON(BOOKINGS_KEY, bookings); renderBookings(); }
+    }
+    function delBooking(i){
+      const bookings = loadJSON(BOOKINGS_KEY, []);
+      bookings.splice(i, 1); saveJSON(BOOKINGS_KEY, bookings); renderBookings();
+    }
+    function addService(){
+      const name = document.getElementById("sName").value.trim();
+      const price = document.getElementById("sPrice").value.trim();
+      if(!name || !price) return;
+      const services = loadJSON(SERVICES_KEY, DEFAULT_SERVICES);
+      const existing = services.findIndex(s => s.name === name);
+      if(existing >= 0) services[existing].price = price;
+      else services.push({ name, price });
+      saveJSON(SERVICES_KEY, services);
+      document.getElementById("sName").value = "";
+      document.getElementById("sPrice").value = "";
+      renderServices();
+    }
+    function delService(i){
+      const services = loadJSON(SERVICES_KEY, DEFAULT_SERVICES);
+      services.splice(i, 1); saveJSON(SERVICES_KEY, services); renderServices();
+    }
+
+    function openLogin(){
+      document.getElementById("loginCard").style.display = "block";
+      document.getElementById("adminPass").focus();
+    }
+    function backToClient(){
+      document.getElementById("loginCard").style.display = "none";
+      document.getElementById("adminSection").style.display = "none";
+      document.getElementById("clientSection").style.display = "block";
+    }
+    function adminLogin(){
+      const p = document.getElementById("adminPass").value;
       if(p === "admin123"){
-        msg.textContent = "تم الدخول إلى لوحة الإدارة.";
-        document.getElementById("adminPanel").style.display = "block";
-        render();
+        document.getElementById("loginErr").textContent = "";
+        document.getElementById("loginCard").style.display = "none";
+        document.getElementById("clientSection").style.display = "none";
+        document.getElementById("adminSection").style.display = "block";
+        renderBookings();
+        renderServices();
       } else {
-        msg.textContent = "كلمة المرور غير صحيحة.";
+        document.getElementById("loginErr").textContent = "كلمة المرور غير صحيحة.";
       }
     }
-    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch{ return []; } }
-    function save(arr){ localStorage.setItem(KEY, JSON.stringify(arr)); }
-    function addAppt(){
-      const inp = document.getElementById("appt");
-      const v = inp.value.trim();
-      if(!v) return;
-      const arr = load(); arr.push(v); save(arr); inp.value=""; render();
+    function logoutAdmin(){
+      document.getElementById("adminPass").value = "";
+      backToClient();
     }
-    function removeAppt(i){ const arr = load(); arr.splice(i,1); save(arr); render(); }
-    function render(){
-      const ul = document.getElementById("list");
-      const arr = load();
-      ul.innerHTML = arr.map((x,i)=>`<li><span>${x}</span><button class="del" onclick="removeAppt(${i})">حذف</button></li>`).join("");
+    function esc(str){
+      return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
+
+    renderServices();
   </script>
 </body>
 </html>
