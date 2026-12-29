@@ -24,9 +24,7 @@
     .status{font-size:12px;padding:3px 8px;border-radius:999px;background:#2b2b2b;color:var(--gold)}
     .msg{margin-top:10px;color:#8ef5b5;font-size:14px}
     .err{margin-top:10px;color:#ff9b9b;font-size:14px}
-    #adminSection{display:none}
-    .admin-toggle{text-align:center;margin-top:8px}
-    .admin-toggle button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+    #adminSection,#loginCard{display:none}
   </style>
 </head>
 <body>
@@ -66,8 +64,8 @@
       </form>
     </div>
 
-    <!-- بوابة دخول الإدارة -->
-    <div id="loginCard" class="card" style="display:none">
+    <!-- بوابة دخول الإدارة (تُفتح فقط عبر ?admin=1 أو #admin) -->
+    <div id="loginCard" class="card">
       <h3 style="margin:0 0 8px;color:var(--gold)">دخول الإدارة (تحكم كامل)</h3>
       <input id="adminPass" type="password" placeholder="أدخل كلمة المرور" />
       <div class="row">
@@ -94,10 +92,6 @@
         <button class="btn" type="button" onclick="addService()">حفظ</button>
       </div>
       <div id="adminServices" style="margin-top:10px"></div>
-    </div>
-
-    <div class="admin-toggle">
-      <button type="button" onclick="openLogin()">دخول الإدارة</button>
     </div>
   </div>
 
@@ -197,10 +191,6 @@
       services.splice(i, 1); saveJSON(SERVICES_KEY, services); renderServices();
     }
 
-    function openLogin(){
-      document.getElementById("loginCard").style.display = "block";
-      document.getElementById("adminPass").focus();
-    }
     function backToClient(){
       document.getElementById("loginCard").style.display = "none";
       document.getElementById("adminSection").style.display = "none";
@@ -228,6 +218,12 @@
     }
 
     renderServices();
+    const params = new URLSearchParams(location.search);
+    if(params.get("admin") === "1" || location.hash === "#admin"){
+      document.getElementById("clientSection").style.display = "none";
+      document.getElementById("loginCard").style.display = "block";
+      document.getElementById("adminPass").focus();
+    }
   </script>
 </body>
 </html>
